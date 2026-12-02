@@ -58,7 +58,7 @@ input{width:100%;font-size:16px;padding:10px;border:1px solid #cfc8c5;border-rad
 .pdfb{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;background:#2d7455;color:#fff;border-radius:999px;font-size:10.5px;padding:1px 7px;font-weight:600;white-space:nowrap}
 .doc{border:1px solid #cfe5d8;background:#f6fbf8;border-radius:12px;padding:8px 10px;margin:8px 0}
 .doc b{font-size:14px}.doc small{color:var(--ink2);font-size:12px;margin-right:6px}
-.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}.three .btn{margin:6px 0 0;padding:9px 4px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{margin:8px 0 0}.btn.del{color:#9b1c1c;background:#fdecec;border-color:#f0b9b9}.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}.three .btn{margin:6px 0 0;padding:9px 4px;font-size:14px}
 textarea.msg{width:100%;font-family:inherit;resize:vertical;direction:rtl}
 </style></head><body>
 <div class="app">
@@ -160,7 +160,7 @@ function render(){
  document.getElementById('sub').textContent=n?('טופלו '+n+' מתוך '+T.length):'מזינים פעם אחת, וההודעות מוכנות';
 }
 var sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
-function open(html){sheet.innerHTML='<button class="x" id="cl">✕</button>'+html;sheet.className='sheet show';veil.style.display='block';document.getElementById('cl').onclick=close;}
+function open(html){sheet.innerHTML='<button class="x" id="cl">✕</button>'+html;setTimeout(function(){if(typeof bindDocs==='function')bindDocs();},0);sheet.className='sheet show';veil.style.display='block';document.getElementById('cl').onclick=close;}
 function close(){sheet.className='sheet';veil.style.display='none';}
 veil.onclick=close;
 function info(t){return '<h2>'+esc(t.n)+'</h2><p><span class="k">מה זה: </span>'+esc(t.what)+'</p><p><span class="k">איפה: </span>'+esc(t.where)+'</p><p><span class="k">מה צריך: </span>'+esc(t.need)+'</p><p class="src">מקור: '+esc(t.src)+'</p>';}
@@ -258,7 +258,7 @@ function docsHtml(tile){
  var L=DOCS.filter(function(d){return d.tile===tile;}).sort(function(a,b){return b.ts-a.ts;});
  if(!L.length)return '';
  var h='<h2 style="font-size:16px;margin-top:14px">מוכן לשליחה (PDF)</h2>';
- L.forEach(function(d){h+='<div class="doc"><b>'+esc(d.title)+'</b><small>'+new Date(d.ts).toLocaleDateString('he-IL')+'</small><div class="three"><button class="btn" data-act="share" data-did="'+d.id+'">שיתוף ושליחה</button><button class="btn alt" data-act="dl" data-did="'+d.id+'">הורדה</button><button class="btn alt" data-act="del" data-did="'+d.id+'">מחיקה</button></div></div>';});
+ L.forEach(function(d){h+='<div class="doc"><b>'+esc(d.title)+'</b><small>'+new Date(d.ts).toLocaleDateString('he-IL')+'</small><button class="btn" data-act="share" data-did="'+d.id+'">שיתוף ושליחה</button><div class="two"><button class="btn alt" data-act="dl" data-did="'+d.id+'">הורדה</button><button class="btn alt del" data-act="del" data-did="'+d.id+'">🗑 מחיקה</button></div></div>';});
  return h+'<p class="note">לשליחה במייל או בווטסאפ עם הקובץ: לוחצים "שיתוף ושליחה" ובוחרים את האפליקציה. האפליקציה לא שולחת כלום בעצמה. הקבצים נשמרים רק בדפדפן במכשיר הזה.</p>';
 }
 function wrapLines(ctx,text,maxW){var out=[];text.split('\n').forEach(function(p){if(!p.trim()){out.push('');return;}var ws=p.split(' '),line='';ws.forEach(function(w){var t=line?line+' '+w:w;if(line&&ctx.measureText(t).width>maxW){out.push(line);line=w;}else line=t;});out.push(line);});return out;}
@@ -300,21 +300,22 @@ function makeDoc(tile,subject,body,to,btn){
  var blob;try{blob=mkPdf(subject,to,body);}catch(e){btn.textContent='יצירת ה-PDF נכשלה בדפדפן הזה';return;}
  var d={id:'d'+Date.now(),tile:tile,title:subject+(to?' - '+to:''),ts:Date.now(),blob:blob};
  DOCS.push(d);render();
- var done=function(ok){btn.textContent=ok?'נוצר ונשמר ✓ (אפשר ליצור עוד)':'נוצר, אבל לא נשמר במכשיר (הורידו אותו עכשיו)';var el=document.getElementById('docs');if(el)el.innerHTML=docsHtml(tile);};
+ var done=function(ok){btn.textContent=ok?'נוצר ונשמר ✓ (אפשר ליצור עוד)':'נוצר, אבל לא נשמר במכשיר (הורידו אותו עכשיו)';var el=document.getElementById('docs');if(el){el.innerHTML=docsHtml(tile);bindDocs();}};
  dbPut(d).then(function(){done(true);},function(){done(false);});
 }
-sheet.addEventListener('click',function(e){
- var b=e.target.closest('[data-act]');if(!b)return;
+function docAct(b){
  var id=b.dataset.did,d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
  var fn='moving-'+d.tile+'-'+d.id.slice(1)+'.pdf';
- if(b.dataset.act==='del'){DOCS=DOCS.filter(function(x){return x.id!==id;});dbDel(id);render();var el=document.getElementById('docs');if(el)el.innerHTML=docsHtml(d.tile);return;}
+ if(b.dataset.act==='del'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='לחצו שוב למחיקה';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='🗑 מחיקה';}},4000);return;}DOCS=DOCS.filter(function(x){return x.id!==id;});var fin=function(){render();var el=document.getElementById('docs');if(el){el.innerHTML=docsHtml(d.tile);bindDocs();}};dbDel(id).then(fin,fin);return;}
  var file=new File([d.blob],fn,{type:'application/pdf'});
  function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(d.blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
  if(b.dataset.act==='share'){
   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:d.title}).catch(function(){});}
   else{dl();b.textContent='הורד. צרפו ידנית';}
  }else dl();
-});
+}
+function bindDocs(){[].forEach.call(document.querySelectorAll('#docs [data-act]'),function(b){b.onclick=function(ev){ev.stopPropagation();docAct(b);};});}
+sheet.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(b&&!b.onclick)docAct(b);});
 dbAll().then(function(r){DOCS=r;render();},function(){});
 render();
 </script></body></html>
