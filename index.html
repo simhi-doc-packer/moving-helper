@@ -147,6 +147,70 @@ var T=[
  msg:function(){return {s:'בקשה להצעת מחיר להובלת דירה',b:'שלום,\nאני '+v('name','שם')+'.\nאני מבקש/ת הצעת מחיר להובלת דירה.\nמוצא: '+v('old','כתובת ישנה')+', קומה [השלימו], מעלית [יש/אין].\nיעד: '+v('new','כתובת חדשה')+', קומה [השלימו], מעלית [יש/אין].\nתאריך מועדף: '+v('date','תאריך')+'.\nגודל הדירה: [מספר חדרים] חדרים.\nשירותים נוספים: [פירוק והרכבה / אריזה / מנוף].\nאשמח לדעת גם אם יש ביטוח על התכולה.\nטלפון: '+v('phone','טלפון')+'.\nתודה'};},
  src:'midrag.co.il, tovtoda.co.il, pro.co.il (דפי הובלות שנטענו ונקראו). האתרים מציגים דירוגים ומחירים משלהם'}
 ];
+
+var SIG=function(){return 'טלפון: '+v('phone','טלפון')+', מייל: '+v('email','מייל')+'.\nתודה';};
+var HI=function(){return 'שלום,\nאני '+v('name','שם')+idl()+'.\n';};
+var MS={
+iec:{
+ x:function(){return {s:'סגירת חשבון חשמל בעזיבת נכס',b:HI()+'אני עוזב/ת את הנכס ב'+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nאבקש לסגור את חשבון החשמל על שמי בנכס זה מתאריך זה ולשלוח חשבון סיום.\nמספר חוזה: [השלימו מהחשבון].\nקריאת מונה בעזיבה: '+v('elec','קריאת מונה')+'.\n'+SIG()};},
+ n:function(){return {s:'מעבר דירה - החלפת שם לקוח (חשמל)',b:HI()+'אני נכנס/ת לנכס ב'+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nאבקש לרשום את חשבון החשמל על שמי בנכס מתאריך זה.\nמספר חוזה: [השלימו מהחשבון].\nקריאת מונה בכניסה: [השלימו].\n'+SIG()};}},
+wat:{
+ x:function(){return {s:'סגירת חשבון מים בעזיבת נכס',b:HI()+'אני עוזב/ת את הנכס ב'+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nקריאת מונה מים בעזיבה: '+v('water','קריאת מונה')+'.\nאבקש לסגור את חשבון המים על שמי בנכס מתאריך זה ולשלוח חשבון סיום.\nמספר צרכן (אם יש): [השלימו].\n'+SIG()};},
+ n:function(){return {s:'רישום צרכן מים בכניסה לנכס',b:HI()+'אני נכנס/ת לנכס ב'+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nקריאת מונה מים בכניסה: [השלימו].\nאבקש לרשום את הצרכן על שמי מתאריך זה.\nמספר צרכן (אם יש): [השלימו].\n'+SIG()};}},
+gas:{
+ x:function(){return {s:'סגירת חשבון גז בעזיבת נכס',b:HI()+'אני עוזב/ת את הנכס ב'+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nקריאת מונה גז בעזיבה: '+v('gas','קריאת מונה')+'.\nאבקש לסגור את החשבון על שמי בכתובת זו ולשלוח חשבון סיום.\nמספר לקוח (אם יש): [השלימו].\n'+SIG()};},
+ n:function(){return {s:'רישום לקוח גז בכניסה לנכס',b:HI()+'אני נכנס/ת לנכס ב'+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nקריאת מונה גז בכניסה: [השלימו].\nאבקש לרשום אותי כלקוח בכתובת זו מתאריך זה.\n'+SIG()};}},
+edu:{
+ x:function(){return {s:'הודעה על עזיבת אזור המגורים (גן או בית ספר)',b:HI()+'אני הורה של [שם הילד/ה, כיתה].\nאנחנו עוזבים את הכתובת '+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nאבקש לעדכן את המסגרת הנוכחית ולבדוק יחד איתנו את סיום הלימודים בה והעברת התיק למסגרת החדשה.\n'+SIG()};},
+ n:function(){return {s:'בקשה לשיבוץ בגן או בבית ספר בכתובת החדשה',b:HI()+'אני הורה של [שם הילד/ה, כיתה].\nאנחנו עוברים לכתובת '+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nאבקש לשבץ את הילד/ה במסגרת חינוך באזור הכתובת החדשה, ולהודיע מה המסמכים הנדרשים (למשל אישור מגורים).\n'+SIG()};}},
+net:{
+ x:function(){return {s:'הודעה על עזיבת נכס (אינטרנט וטלוויזיה)',b:HI()+'אני עוזב/ת את הנכס ב'+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nאבקש לסגור או להעביר את השירות מכתובת זו מתאריך זה, ולהסביר מה צריך להחזיר (ציוד, ראוטר, ממיר).\nמספר לקוח (אם יש): [השלימו].\n'+SIG()};},
+ n:function(){return {s:'בקשה לחיבור שירות בכתובת החדשה (אינטרנט וטלוויזיה)',b:HI()+'אני נכנס/ת לנכס ב'+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nאבקש לחבר את השירות בכתובת זו ולתאם התקנה סמוך לתאריך זה.\nמספר לקוח (אם יש): [השלימו].\n'+SIG()};}},
+hmo:{
+ x:function(){return {s:'עדכון עזיבת כתובת (קופת חולים)',b:HI()+'אני עוזב/ת את הכתובת '+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nאבקש לעדכן שכתובת זו אינה עוד כתובת המגורים שלי ולהפסיק לשלוח אליה דואר.\n'+SIG()};},
+ n:function(){return {s:'עדכון כתובת מגורים חדשה (קופת חולים)',b:HI()+'אני נכנס/ת לכתובת '+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nאבקש לעדכן כתובת מגורים, טלפון ומייל לפי הפרטים כאן.\n'+SIG()};}},
+bank:{
+ x:function(){return {s:'עדכון עזיבת כתובת (בנק, אשראי וביטוחים)',b:HI()+'אני עוזב/ת את הכתובת '+v('old','כתובת ישנה')+' ביום '+v('date','תאריך')+'.\nאבקש לעדכן בחשבונות, בכרטיסים ובפוליסות על שמי שכתובת זו אינה עוד כתובת המגורים ולהפסיק לשלוח אליה דואר. אם יש ביטוח דירה על הכתובת הזאת, אבקש לטפל בסיום הכיסוי ולהחזיר לי חשבון סיום.\n'+SIG()};},
+ n:function(){return {s:'עדכון כתובת חדשה (בנק, אשראי וביטוחים)',b:HI()+'אני נכנס/ת לכתובת '+v('new','כתובת חדשה')+' ביום '+v('date','תאריך')+'.\nאבקש לעדכן את כתובת המגורים בכל החשבונות, הכרטיסים והפוליסות על שמי. אם יש ביטוח דירה, אבקש לצרף או להתחיל פוליסה לכתובת החדשה.\n'+SIG()};}},
+mov:{
+ x:function(){return {s:'בקשה להצעת מחיר: העמסה מהכתובת הישנה',b:'שלום,\nאני '+v('name','שם')+'.\nאני מבקש/ת הצעת מחיר להובלת דירה, והמסר הזה מתמקד במקום ההעמסה (יציאה).\nכתובת העמסה: '+v('old','כתובת ישנה')+', קומה [השלימו], מעלית [יש/אין], חניה לרכב גדול [השלימו].\nתאריך מועדף: '+v('date','תאריך')+'.\nגודל הדירה: [מספר חדרים] חדרים.\nשירותים נוספים: [פירוק והרכבה / אריזה / מנוף].\nכתובת היעד: [השלימו].\nאשמח לדעת גם אם יש ביטוח על התכולה.\nטלפון: '+v('phone','טלפון')+'.\nתודה'};},
+ n:function(){return {s:'בקשה להצעת מחיר: פריקה בכתובת החדשה',b:'שלום,\nאני '+v('name','שם')+'.\nאני מבקש/ת הצעת מחיר להובלת דירה, והמסר הזה מתמקד במקום הפריקה (כניסה).\nכתובת פריקה: '+v('new','כתובת חדשה')+', קומה [השלימו], מעלית [יש/אין], חניה לרכב גדול [השלימו].\nתאריך מועדף: '+v('date','תאריך')+'.\nגודל הדירה: [מספר חדרים] חדרים.\nשירותים נוספים: [פירוק והרכבה / אריזה / מנוף].\nכתובת ההעמסה: '+v('old','כתובת ישנה')+'.\nאשמח לדעת גם אם יש ביטוח על התכולה.\nטלפון: '+v('phone','טלפון')+'.\nתודה'};}}
+};
+var XN={x:['כתובת ישנה (יציאה)','עזיבת הכתובת'],n:['כתובת חדשה (כניסה)','כניסה לכתובת']};
+function openSub(t,kind){
+ var ms=MS[t.id][kind](),lab=XN[kind][0];
+ var h='<button class="back" id="bk">חזרה</button><h2>'+esc(t.n)+' - '+esc(lab)+'</h2><p class="note">אפשר לערוך את הנוסח לפני ההעתקה, השליחה או יצירת ה-PDF. מה שלא מולא ב"פרטי המעבר שלי" מופיע בסוגריים מרובעים. האפליקציה לא שולחת כלום בעצמה, ואת הנמען בוחרים אתם.</p>';
+ h+='<textarea class="msg" id="mt" rows="13">'+esc(ms.b)+'</textarea><button class="btn" id="mkp">הכנת PDF מוכן לשליחה (נשמר בכרטיס "'+esc(t.n)+'")</button><div id="docs">'+docsHtml(t.id)+'</div><button class="btn alt" id="cp">העתקת הטקסט</button>';
+ h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(ms.b)+'">פתיחה במייל (בוחרים נמען)</a>';
+ h+='<a class="btn alt" id="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(ms.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';
+ (t.links||[]).forEach(function(l){h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+l[1]+'">'+esc(l[0])+'</a>';});
+ if(LKN[t.id])h+='<p class="note">'+esc(LKN[t.id])+'</p>';
+ open(h);
+ document.getElementById('bk').onclick=function(){openTile(t);};
+ var mt=document.getElementById('mt'),cp=document.getElementById('cp');
+ function upd(){document.getElementById('ml').href='mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(mt.value);document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(mt.value);}mt.oninput=upd;
+ document.getElementById('mkp').onclick=function(){makeDoc(t.id,ms.s,mt.value,'',this);};
+ cp.onclick=function(){var tx=mt.value;function sel(){mt.select();cp.textContent='סומן, העתיקו ידנית';}if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},sel);}else sel();};
+}
+
+var LK={
+iec:[['טופס החלפת שם לקוח (PDF רשמי, חברת החשמל)','https://ieccontent.iec.co.il/media/x4datwza/exchangec.pdf']],
+gas:[['אמישראגז: פעולות שירות עצמי (העברת בעלות, עדכון שוכר)','https://www.amisragas.co.il/self-service/']],
+net:[['בזק: עוברים דירה','https://www.bezeq.co.il/serviceandsupport/moving/main/'],['yes: עוברים דירה','https://www.yes.co.il/general/moving/']],
+hmo:[['כללית: איך מעדכנים פרטים אישיים (כולל כתובת)','https://www.clalit.co.il/he/info/services/Pages/howto_update_details.aspx'],['מכבי: עדכון פרטים אישיים (כולל כתובת)','https://www.maccabi4u.co.il/31276/digital-services/administration/update_details/'],['לאומית: מעבר דירה','https://www.leumit.co.il/contact-us/moving-made-easy/'],['מאוחדת: פעולות בדיגיטל (כולל עדכון כתובת)','https://www.meuhedet.co.il/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%90%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9F-%D7%90%D7%AA%D7%A8-%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%90%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9F/%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA-%D7%91%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C/']],
+bank:[['בנק מזרחי-טפחות: איך מעדכנים כתובת מגורים','https://www.mizrahi-tefahot.co.il/faq/update-personal-details/'],['הפניקס: עדכון פרטים אישיים (ביטוח)','https://www.fnx.co.il/customer-service/apartment-insurance/selfservice_personal_info_update/'],['מנורה מבטחים: עדכון פרטים אישיים','https://www.menoramivt.co.il/general/personal-updates'],['כלל ביטוח: טופס עדכון פרטים (PDF)','https://www.clalbit.co.il/media/yz3k0giw/%D7%98%D7%95%D7%A4%D7%A1-%D7%A2%D7%93%D7%9B%D7%95%D7%9F-%D7%A4%D7%A8%D7%98%D7%99%D7%9D-%D7%90%D7%99%D7%A9%D7%99%D7%99%D7%9D-%D7%98%D7%95%D7%A4%D7%A1-l172.pdf']]
+};
+var LKN={
+iec:'קישורים רשמיים נבדקו ב-2.12.2026.',
+gas:'נבדק רק אתר אמישראגז. לסופרגז, פזגז, דור אלון ואחרים לא אימתנו עמוד רשמי ייעודי, ולכן אין קישור.',
+net:'נבדקו רק בזק ו-yes. להוט, פרטנר, סלקום, פלאפון ואחרים לא אימתנו עמוד רשמי ייעודי, ולכן אין קישור.',
+hmo:'נבדקו ארבע הקופות: כללית, מכבי, לאומית ומאוחדת.',
+bank:'נבדקו רק בנק מזרחי-טפחות ושלוש חברות ביטוח. לשאר הבנקים (הפועלים, לאומי, דיסקונט, הבינלאומי ועוד) ולחברות האשראי לא אימתנו עמוד רשמי ייעודי, ולכן אין קישור. בביטוח דירה ורכב מעדכנים גם מול הסוכן או החברה.',
+wat:'תאגידי המים שונים בכל עיר, ולכן אין קישור. את התאגיד מוצאים בחשבון המים.',
+edu:'ההעברה נעשית מול הרשות המקומית, ולכן אין קישור כללי.',
+mov:''
+};
+T.forEach(function(t){if(LK[t.id])t.links=(t.links||[]).concat(LK[t.id]);});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function save(){localStorage.setItem(LS+'f',JSON.stringify(F));localStorage.setItem(LS+'d',JSON.stringify(D));}
 function render(){
@@ -168,19 +232,22 @@ function openHow(){open('<h2>איך זה עובד?</h2><p>1. ממלאים "פר�
 function openTile(t){
  var h=info(t);
  if(t.id==='arn')h+='<div class="pair"><div class="tile" id="arx" role="button" tabindex="0"><span class="name">יציאה</span><span class="note">עזיבת נכס</span></div><div class="tile" id="arn2" role="button" tabindex="0"><span class="name">כניסה</span><span class="note">כניסה לנכס</span></div></div>';
- if(t.msg){var m=t.msg();h+='<div class="msg" id="mt">'+esc(m.b)+'</div>';
+ if(MS[t.id])h+='<div class="pair"><div class="tile" id="pxx" role="button" tabindex="0"><span class="name">'+XN.x[0]+'</span><span class="note">'+XN.x[1]+'</span></div><div class="tile" id="pnn" role="button" tabindex="0"><span class="name">'+XN.n[0]+'</span><span class="note">'+XN.n[1]+'</span></div></div>';
+ if(t.msg&&!MS[t.id]){var m=t.msg();h+='<div class="msg" id="mt">'+esc(m.b)+'</div>';
   h+='<button class="btn" id="cp">העתקת ההודעה</button>';
   h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b)+'">פתיחה במייל (בוחרים נמען)</a>';
   h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(m.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';}
- if(t.msg)h+='<button class="btn" id="mkp">הכנת PDF מוכן לשליחה</button>';
+ if(t.msg&&!MS[t.id])h+='<button class="btn" id="mkp">הכנת PDF מוכן לשליחה</button>';
  h+='<div id="docs">'+docsHtml(t.id)+'</div>';
  (t.links||[]).forEach(function(l){h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+l[1]+'">'+esc(l[0])+'</a>';});
+ if(LKN[t.id])h+='<p class="note">'+esc(LKN[t.id])+'</p>';
  h+='<button class="btn alt" id="dn">'+(D[t.id]?'ביטול סימון "טופל"':'סימון כטופל')+'</button>';
  open(h);
+ if(MS[t.id]){document.getElementById('pxx').onclick=function(){openSub(t,'x');};document.getElementById('pnn').onclick=function(){openSub(t,'n');};}
  var mk=document.getElementById('mkp');if(mk)mk.onclick=function(){var mm=t.msg();makeDoc(t.id,mm.s,mm.b,'',mk);};
  if(t.id==='arn'){document.getElementById('arx').onclick=function(){openMuniList('x');};document.getElementById('arn2').onclick=function(){openMuniList('n');};}
  var cp=document.getElementById('cp');
- if(cp)cp.onclick=function(){var tx=document.getElementById('mt').textContent;if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},function(){sel();});}else sel();function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mt'));var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='סומן, העתיקו ידנית';}};
+ if(cp&&document.getElementById('mt'))cp.onclick=function(){var tx=document.getElementById('mt').textContent;if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},function(){sel();});}else sel();function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mt'));var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='סומן, העתיקו ידנית';}};
  document.getElementById('dn').onclick=function(){D[t.id]=!D[t.id];save();render();close();};
 }
 function openForm(){
@@ -272,7 +339,7 @@ function mkPdf(title,to,body){
  if(to){ctx.fillText('אל: '+to,W-M,y);y+=LH+20;}
  lines=wrapLines(ctx,body,W-2*M);
  lines.forEach(function(l){if(y>H-190){newPage();ctx.font='34px -apple-system,Arial,Helvetica,sans-serif';}ctx.font='34px -apple-system,Arial,Helvetica,sans-serif';ctx.fillText(l,W-M,y);y+=LH;});
- pages.forEach(function(c){var x=c.getContext('2d');x.fillStyle='#777';x.direction='rtl';x.textAlign='right';x.font='24px -apple-system,Arial,Helvetica,sans-serif';x.fillText('הוכן באפליקציית "עוברים דירה" ב-'+new Date().toLocaleDateString('he-IL')+'. לא נשלח אוטומטית.',W-M,H-80);});
+ pages.forEach(function(c){var x=c.getContext('2d');x.fillStyle='#777';x.direction='rtl';x.textAlign='right';x.font='24px -apple-system,Arial,Helvetica,sans-serif';x.fillText('הוכן באפליקציית "מעבר דירה" ב-'+new Date().toLocaleDateString('he-IL')+'. לא נשלח אוטומטית.',W-M,H-80);});
  var jp=pages.map(function(c){var u=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]),a=new Uint8Array(u.length);for(var i=0;i<u.length;i++)a[i]=u.charCodeAt(i);return a;});
  return pdfFromJpegs(jp,W,H);
 }
