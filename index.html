@@ -59,6 +59,7 @@ input{width:100%;font-size:16px;padding:10px;border:1px solid #cfc8c5;border-rad
 .doc{border:1px solid #cfe5d8;background:#f6fbf8;border-radius:12px;padding:8px 10px;margin:8px 0}
 .doc b{font-size:14px}.doc small{color:var(--ink2);font-size:12px;margin-right:6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{margin:8px 0 0}.btn.del{color:#9b1c1c;background:#fdecec;border-color:#f0b9b9}.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}.three .btn{margin:6px 0 0;padding:9px 4px;font-size:14px}
+#sheet .co{border:1px solid var(--hair);border-radius:12px;padding:8px 10px;margin:8px 0;background:#fff}#sheet .co.sel{border-color:var(--teal);background:#f6fbf8}.coh{display:flex;justify-content:space-between;align-items:center;gap:8px}.con{font-weight:700;font-size:15px}.pk{border:1px solid #cfe5d8;background:#eef8f2;color:#1f5d44;border-radius:10px;padding:6px 10px;font-family:inherit;font-size:13px;white-space:nowrap}.lk{display:block;margin-top:7px;padding:8px 10px;border-radius:10px;background:#f4efec;color:#1f5d44;text-decoration:none;font-size:13.5px}.nolk{display:block;margin-top:6px;font-size:12.5px;color:#8a5a00}.cog{margin:14px 0 2px;font-weight:700;font-size:14px;color:var(--ink2)}
 textarea.msg{width:100%;font-family:inherit;resize:vertical;direction:rtl}
 </style></head><body>
 <div class="app">
@@ -100,7 +101,7 @@ var T=[
 {id:'wat',n:'מים (תאגיד המים)',req:1,
  what:'מודיעים לתאגיד המים על המעבר. צריך ליצור קשר גם עם התאגיד של הדירה שעוזבים וגם עם זה של הדירה שנכנסים אליה (אם הם שונים).',
  where:'באתר תאגיד המים של העיר, או במוקד שלו.',
- need:'כתובת הנכס, שם, ת.ז., טלפון וקריאת מונה מים.',
+ need:'כתובת הנכס, שם, ת.ז., טלפון וקריאת מונה מים. בחלק מהתאגידים מבקשים גם חוזה שכירות או נסח טאבו, ואישור שחשבונות המים של הדירה הישנה שולמו. את הדרישות המדויקות קובע התאגיד.',
  msg:function(){return {s:'מעבר דירה - החלפת שם צרכן (מים)',b:'שלום,\nאני '+v('name','שם')+idl()+'.\nאני מודיע/ה על מעבר דירה.\nעזבתי: '+v('old','כתובת ישנה')+' ב-'+v('date','תאריך')+'. קריאת מונה מים בעזיבה: '+v('water','קריאת מונה')+'.\nנכנסתי: '+v('new','כתובת חדשה')+'. קריאת מונה מים בכניסה: [השלימו].\nאבקש להעביר את הצרכן על שמי ולסגור את החשבון הישן.\nטלפון: '+v('phone','טלפון')+', מייל: '+v('email','מייל')+'.\nתודה'};},
  src:'כל-זכות, מדריך מעבר דירה (תאגידי מים)'},
 {id:'btl',n:'ביטוח לאומי',req:1,
@@ -112,13 +113,13 @@ var T=[
 {id:'gas',n:'גז',req:0,
  what:'אם יש לכם גז מרכזי או חברת גז, מודיעים לחברה שמספקת גז לדירה החדשה.',
  where:'בחברת הגז של הבניין או האזור (מופיעה בחשבון או על המיכל).',
- need:'כתובת, שם, טלפון וקריאת מונה אם יש.',
+ need:'כתובת, שם, טלפון וקריאת מונה אם יש. בחלק מהחברות צריך גם מספר חוזה או פרטי הלקוח הקודם, ולפעמים טופס העברת זכויות חתום.',
  msg:function(){return {s:'מעבר דירה - גז',b:'שלום,\nאני '+v('name','שם')+idl()+'.\nאני נכנס/ת לדירה ב'+v('new','כתובת חדשה')+' בתאריך '+v('date','תאריך')+'.\nקריאת מונה גז: '+v('gas','קריאת מונה')+'.\nאבקש לרשום אותי כלקוח בכתובת, ולסגור את החשבון שלי בכתובת הישנה ('+v('old','כתובת ישנה')+').\nטלפון: '+v('phone','טלפון')+', מייל: '+v('email','מייל')+'.\nתודה'};},
  src:'כל-זכות, מדריך מעבר דירה (חברות גז)'},
 {id:'hmo',n:'קופת חולים',req:0,
  what:'מעדכנים כתובת וטלפון כדי שהודעות, הפניות ודואר יגיעו אליכם.',
  where:'באתר או באפליקציה של הקופה, או בסניף.',
- need:'ת.ז. וכתובת חדשה.',
+ need:'ת.ז. וכתובת חדשה. אם עוברים אזור, כדאי לבדוק גם מעבר למרפאה או לסניף קרוב יותר לכתובת החדשה. הדרישות המדויקות קובעת הקופה.',
  msg:function(){return {s:'עדכון כתובת במעבר דירה',b:'שלום,\nאני '+v('name','שם')+idl()+'.\nאני מבקש/ת לעדכן כתובת מגורים וטלפון:\nכתובת חדשה: '+v('new','כתובת חדשה')+'.\nטלפון: '+v('phone','טלפון')+'.\nמייל: '+v('email','מייל')+'.\nתודה'};},
  src:'כל-זכות, מדריך מעבר דירה (קופת חולים)'},
 {id:'bank',n:'בנק, אשראי וביטוחים',req:0,
@@ -130,7 +131,7 @@ var T=[
 {id:'net',n:'אינטרנט וטלוויזיה',req:0,
  what:'מודיעים לספק האינטרנט, לחברת התשתית ולספק הטלוויזיה על המעבר, כדי להעביר את השירות או לסגור אותו.',
  where:'בשירות הלקוחות של כל ספק, באתר או באפליקציה.',
- need:'כתובת חדשה, תאריך מעבר ופרטי הלקוח.',
+ need:'כתובת חדשה, תאריך מעבר ופרטי הלקוח (מספר לקוח או קו). בחלק מהספקים צריך להחזיר ציוד (ממיר, ראוטר) או לתאם התקנה בכתובת החדשה, ולעיתים יש עלות. הפרטים אצל הספק.',
  msg:function(){return {s:'מעבר דירה - העברת שירות',b:'שלום,\nאני '+v('name','שם')+idl()+'.\nאני עובר/ת דירה ב-'+v('date','תאריך')+'.\nכתובת ישנה: '+v('old','כתובת ישנה')+'.\nכתובת חדשה: '+v('new','כתובת חדשה')+'.\nאבקש להעביר את השירות לכתובת החדשה ולתאם התקנה.\nטלפון: '+v('phone','טלפון')+', מייל: '+v('email','מייל')+'.\nתודה'};},
  src:'כל-זכות, מדריך מעבר דירה (חברות תקשורת)'},
 {id:'edu',n:'גן או בית ספר',req:0,
@@ -180,37 +181,132 @@ var XN={x:['כתובת ישנה (יציאה)','עזיבת הכתובת'],n:['כ�
 function openSub(t,kind){
  var ms=MS[t.id][kind](),lab=XN[kind][0];
  var h='<button class="back" id="bk">חזרה</button><h2>'+esc(t.n)+' - '+esc(lab)+'</h2><p class="note">אפשר לערוך את הנוסח לפני ההעתקה, השליחה או יצירת ה-PDF. מה שלא מולא ב"פרטי המעבר שלי" מופיע בסוגריים מרובעים. האפליקציה לא שולחת כלום בעצמה, ואת הנמען בוחרים אתם.</p>';
- h+='<textarea class="msg" id="mt" rows="13">'+esc(ms.b)+'</textarea><button class="btn" id="mkp">הכנת PDF מוכן לשליחה (נשמר בכרטיס "'+esc(t.n)+'")</button><div id="docs">'+docsHtml(t.id)+'</div><button class="btn alt" id="cp">העתקת הטקסט</button>';
+ ms.b=toLine(t)+ms.b;h+='<textarea class="msg" id="mt" rows="13">'+esc(ms.b)+'</textarea><button class="btn" id="mkp">הכנת PDF מוכן לשליחה (נשמר בכרטיס "'+esc(t.n)+'")</button><div id="docs">'+docsHtml(t.id)+'</div><button class="btn alt" id="cp">העתקת הטקסט</button>';
  h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(ms.b)+'">פתיחה במייל (בוחרים נמען)</a>';
  h+='<a class="btn alt" id="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(ms.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';
  (t.links||[]).forEach(function(l){h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+l[1]+'">'+esc(l[0])+'</a>';});
- if(LKN[t.id])h+='<p class="note">'+esc(LKN[t.id])+'</p>';
  open(h);
  document.getElementById('bk').onclick=function(){openTile(t);};
  var mt=document.getElementById('mt'),cp=document.getElementById('cp');
  function upd(){document.getElementById('ml').href='mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(mt.value);document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(mt.value);}mt.oninput=upd;
- document.getElementById('mkp').onclick=function(){makeDoc(t.id,ms.s,mt.value,'',this);};
+ document.getElementById('mkp').onclick=function(){makeDoc(t.id,ms.s,mt.value,SEL[t.id]||'',this);};
  cp.onclick=function(){var tx=mt.value;function sel(){mt.select();cp.textContent='סומן, העתיקו ידנית';}if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},sel);}else sel();};
 }
 
-var LK={
-iec:[['טופס החלפת שם לקוח (PDF רשמי, חברת החשמל)','https://ieccontent.iec.co.il/media/x4datwza/exchangec.pdf']],
-gas:[['אמישראגז: פעולות שירות עצמי (העברת בעלות, עדכון שוכר)','https://www.amisragas.co.il/self-service/']],
-net:[['בזק: עוברים דירה','https://www.bezeq.co.il/serviceandsupport/moving/main/'],['yes: עוברים דירה','https://www.yes.co.il/general/moving/']],
-hmo:[['כללית: איך מעדכנים פרטים אישיים (כולל כתובת)','https://www.clalit.co.il/he/info/services/Pages/howto_update_details.aspx'],['מכבי: עדכון פרטים אישיים (כולל כתובת)','https://www.maccabi4u.co.il/31276/digital-services/administration/update_details/'],['לאומית: מעבר דירה','https://www.leumit.co.il/contact-us/moving-made-easy/'],['מאוחדת: פעולות בדיגיטל (כולל עדכון כתובת)','https://www.meuhedet.co.il/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%90%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9F-%D7%90%D7%AA%D7%A8-%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%90%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9F/%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA-%D7%91%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C/']],
-bank:[['בנק מזרחי-טפחות: איך מעדכנים כתובת מגורים','https://www.mizrahi-tefahot.co.il/faq/update-personal-details/'],['הפניקס: עדכון פרטים אישיים (ביטוח)','https://www.fnx.co.il/customer-service/apartment-insurance/selfservice_personal_info_update/'],['מנורה מבטחים: עדכון פרטים אישיים','https://www.menoramivt.co.il/general/personal-updates'],['כלל ביטוח: טופס עדכון פרטים (PDF)','https://www.clalbit.co.il/media/yz3k0giw/%D7%98%D7%95%D7%A4%D7%A1-%D7%A2%D7%93%D7%9B%D7%95%D7%9F-%D7%A4%D7%A8%D7%98%D7%99%D7%9D-%D7%90%D7%99%D7%A9%D7%99%D7%99%D7%9D-%D7%98%D7%95%D7%A4%D7%A1-l172.pdf']]
+
+var U={
+avv:'https://www.mei-avivim.co.il/%D7%A6%D7%A8%D7%99%D7%9B%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%A2%D7%A8%D7%99%D7%A4%D7%99%D7%9D/%D7%94%D7%97%D7%9C%D7%A4%D7%AA-%D7%A6%D7%A8%D7%9B%D7%A0%D7%99%D7%9D/',
+car:'https://www.mei-carmel.co.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%AA%D7%95%D7%A9%D7%91/%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/',
+mod:'https://mei-modiin.co.il/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA/%D7%94%D7%97%D7%9C%D7%A4%D7%AA-%D7%9E%D7%A9%D7%9C%D7%9E%D7%99%D7%9D',
+rg:'https://mei-rg.co.il/%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94-%D7%94%D7%97%D7%9C%D7%A4%D7%AA-%D7%9E%D7%A9%D7%9C%D7%9E%D7%99%D7%9D/',
+maya:'https://www.mayawater.co.il/%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/',
+ks:'https://www.ks-water.co.il/%d7%97%d7%99%d7%9c%d7%95%d7%a4%d7%99-%d7%9e%d7%97%d7%96%d7%99%d7%a7%d7%99%d7%9d-%d7%91%d7%a0%d7%9b%d7%a1/',
+nah:'https://mey-nahariya.co.il/%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/',
+her:'https://www.mey-herz.co.il/%d7%98%d7%a4%d7%a1%d7%99%d7%9d/',
+ash:'https://www.mei-ashkelon.co.il/imageBank/tofes/hahlafa_1.pdf',
+net:'https://www.mei-netanya.co.il/template/default.aspx?CatId=2&PageId=21',
+pzf:'https://www.pazgas.co.il/wp-content/uploads/2016/12/%D7%91%D7%A7%D7%A9%D7%94-%D7%9C%D7%94%D7%A2%D7%91%D7%A8%D7%AA-%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%9C%D7%90%D7%A1%D7%A4%D7%A7%D7%AA-%D7%92%D7%96.pdf',
+dg:'https://www.doralongas.co.il/%D7%98%D7%A4%D7%A1%D7%99%D7%9D-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99%D7%99%D7%9D/',
+sgf:'https://www.supergas-power.co.il/faq_category/domestic-gas/page/2/',
+mac:'https://www.maccabi4u.co.il/31276/digital-services/administration/update_details/',
+meu:'https://www.meuhedet.co.il/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%90%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9F-%D7%90%D7%AA%D7%A8-%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94/%D7%9E%D7%90%D7%95%D7%97%D7%93%D7%AA-%D7%90%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9F/%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA-%D7%91%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C/',
+clb:'https://www.clalbit.co.il/media/yz3k0giw/%D7%98%D7%95%D7%A4%D7%A1-%D7%A2%D7%93%D7%9B%D7%95%D7%9F-%D7%A4%D7%A8%D7%98%D7%99%D7%9D-%D7%90%D7%99%D7%A9%D7%99%D7%99%D7%9D-%D7%98%D7%95%D7%A4%D7%A1-l172.pdf',
+mgd:'https://front.migdal.co.il/UsefulForms/api/GetFile?itemType=%D7%98%D7%95%D7%A4%D7%A1&letterId=1531'
 };
-var LKN={
-iec:'קישורים רשמיים נבדקו ב-2.12.2026.',
-gas:'נבדק רק אתר אמישראגז. לסופרגז, פזגז, דור אלון ואחרים לא אימתנו עמוד רשמי ייעודי, ולכן אין קישור.',
-net:'נבדקו רק בזק ו-yes. להוט, פרטנר, סלקום, פלאפון ואחרים לא אימתנו עמוד רשמי ייעודי, ולכן אין קישור.',
-hmo:'נבדקו ארבע הקופות: כללית, מכבי, לאומית ומאוחדת.',
-bank:'נבדקו רק בנק מזרחי-טפחות ושלוש חברות ביטוח. לשאר הבנקים (הפועלים, לאומי, דיסקונט, הבינלאומי ועוד) ולחברות האשראי לא אימתנו עמוד רשמי ייעודי, ולכן אין קישור. בביטוח דירה ורכב מעדכנים גם מול הסוכן או החברה.',
-wat:'תאגידי המים שונים בכל עיר, ולכן אין קישור. את התאגיד מוצאים בחשבון המים.',
-edu:'ההעברה נעשית מול הרשות המקומית, ולכן אין קישור כללי.',
-mov:''
+var CO={
+iec:[{n:'חברת החשמל לישראל',l:[['מעבר דירה והחלפת רישום','https://www.iec.co.il/tenant/enter/end-page','m'],['טופס החלפת שם לקוח (PDF)','https://ieccontent.iec.co.il/media/x4datwza/exchangec.pdf','f']]}],
+wat:[
+ {n:'מי אביבים (תל אביב-יפו)',l:[['החלפת צרכנים, מעבר דירה',U.avv,'m']]},
+ {n:'מיה (הוד השרון)',l:[['מעבר דירה',U.maya,'m']]},
+ {n:'מי כרמל (חיפה)',l:[['מעבר דירה',U.car,'m']]},
+ {n:'מי מודיעין',l:[['עוברים דירה, החלפת משלמים',U.mod,'m']]},
+ {n:'מי רמת גן',l:[['מעבר דירה, החלפת משלמים',U.rg,'m']]},
+ {n:'מי כפר סבא',l:[['חילופי מחזיקים בנכס',U.ks,'m']]},
+ {n:'מי נתניה',l:[['עמוד החלפת צרכן ומעבר דירה',U.net,'m']]},
+ {n:'מי הרצליה',l:[['טפסים (כולל עדכון כתובת)',U.her,'f']]},
+ {n:'מי אשקלון',l:[['טופס עדכון צרכנים בנכס (PDF)',U.ash,'f']]},
+ {n:'מי נהריה',l:[['מעבר דירה',U.nah,'m']]},
+ {n:'הגיחון (ירושלים)',l:[]}],
+gas:[
+ {n:'אמישראגז',l:[['פעולות שירות עצמי: העברת בעלות ועדכון שוכר','https://www.amisragas.co.il/self-service/','m']]},
+ {n:'סופרגז',l:[['עוברים דירה? העברת בעלות גז ביתי',U.sgf,'m'],['פעולות בשירות עצמי (סופרגז פאוור)','https://selfservice.supergas-power.co.il/','s']]},
+ {n:'פזגז',l:[['בקשה להעברת זכויות לאספקת גז (PDF, מ-2016)',U.pzf,'f']]},
+ {n:'דור אלון גז',l:[['טפסים דיגיטליים ושירות לקוחות',U.dg,'c']]}],
+net:[
+ {n:'בזק',l:[['עוברים דירה עם בזק','https://www.bezeq.co.il/serviceandsupport/moving/main/','m']]},
+ {n:'yes',l:[['עוברים דירה עם yes','https://www.yes.co.il/general/moving/','m']]},
+ {n:'סלקום',l:[['עוברים דירה (עמוד שיווקי של סלקום tv)','https://sales.cellcom.co.il/fibertv/Fibertv_Moving189/?src=fibertv_ynet_move','m'],['אתר סלקום','https://cellcom.co.il/','s']]},
+ {n:'פרטנר',l:[['מוקדי שירות הלקוחות של פרטנר','https://www.partner.co.il/n/miniapps/service-centers-info','c']]},
+ {n:'פלאפון',l:[['יצירת קשר ושירות לקוחות','https://www.pelephone.co.il/ds/heb/self-service/contact-us/','c']]},
+ {n:'HOT mobile',l:[['עדכון פרטים אישיים','https://www.hotmobile.co.il/ServiceSupport/info/Pages/info_personl_information.aspx','m']]},
+ {n:'HOT (בית: אינטרנט וטלוויזיה)',l:[]},
+ {n:'גולן טלקום',l:[]}],
+hmo:[
+ {n:'כללית',l:[['עדכון פרטים אישיים, כולל כתובת','https://www.clalit.co.il/he/info/services/Pages/howto_update_details.aspx','m']]},
+ {n:'מכבי שירותי בריאות',l:[['עדכון פרטים אישיים, כולל כתובת',U.mac,'m']]},
+ {n:'לאומית',l:[['מעבר דירה עם לאומית','https://www.leumit.co.il/contact-us/moving-made-easy/','m']]},
+ {n:'מאוחדת',l:[['פעולות בדיגיטל, כולל עדכון כתובת',U.meu,'m']]}],
+bank:[
+ {g:'בנקים'},
+ {n:'בנק הפועלים',l:[['יצירת קשר','https://www.bankhapoalim.co.il/contact-us','c']]},
+ {n:'בנק לאומי',l:[['יצירת קשר ושירות לקוחות','https://www.leumi.co.il/he/leumi-digital/Talk_to_us/Leumi_contact_us','c']]},
+ {n:'בנק דיסקונט',l:[['יצירת קשר','https://www.discountbank.co.il/contact/','c']]},
+ {n:'מזרחי-טפחות',l:[['איך מעדכנים פרטים אישיים, כולל כתובת','https://www.mizrahi-tefahot.co.il/faq/update-personal-details/','m']]},
+ {n:'הבינלאומי',l:[]},
+ {n:'בנק אוצר החייל',l:[['מרכז שירות בנקאי','https://www.bankotsar.co.il/private/account/infoactions/call/','c']]},
+ {g:'כרטיסי אשראי'},
+ {n:'ישראכרט',l:[['טופס שינוי כתובת וטלפון (PDF, מ-2018)','https://digital.isracard.co.il/globalassets/isracard/pdf/forms/---18-07-2018-.pdf','f'],['יצירת קשר','https://www.isracard.co.il/contact-us/private','c']]},
+ {n:'כאל',l:[['עדכון פרטים אישיים: שינוי שם, פרטי חשבון וכתובת','https://www.cal-online.co.il/service-and-support/calservices/personaldetails/','m']]},
+ {n:'מקס',l:[['שירות לקוחות','https://www.max.co.il/contactus','c']]},
+ {g:'ביטוח'},
+ {n:'הפניקס',l:[['עדכון פרטים אישיים','https://www.fnx.co.il/customer-service/apartment-insurance/selfservice_personal_info_update/','m']]},
+ {n:'מנורה מבטחים',l:[['עדכון פרטים אישיים','https://www.menoramivt.co.il/general/personal-updates','m']]},
+ {n:'כלל ביטוח',l:[['טופס עדכון פרטים אישיים (PDF)',U.clb,'f']]},
+ {n:'מגדל',l:[['טופס עדכון פרטים אישיים (PDF)',U.mgd,'f']]},
+ {n:'הראל',l:[['אתר הראל','https://www.harel-group.co.il/','s']]}]
 };
-T.forEach(function(t){if(LK[t.id])t.links=(t.links||[]).concat(LK[t.id]);});
+var CONOTE={
+iec:'הקישורים נטענו ונקראו ב-2.12.2026 ועוסקים במעבר דירה או בהחלפת שם לקוח. לא נבדק שהטופס מתאים למקרה שלכם.',
+wat:'רשימה חלקית: תאגידים שמצאנו להם עמוד רשמי שנטען ועוסק במעבר דירה או בהחלפת צרכן. התאגיד שלכם נקבע לפי הכתובת, ומופיע בחשבון המים. אם הוא לא ברשימה, השאירו "אל" ריק ומלאו בעצמכם.',
+gas:'אם החברה לא ברשימה (למשל גז מרכזי בבניין), מלאו את שמה בעצמכם לפי החשבון.',
+net:'הוט (בית) וגולן טלקום: לא מצאנו עמוד רשמי שנטען ועוסק במעבר דירה, ולכן אין קישור. יש קישור שירות רק כשכתוב כך בשורה (למשל פרטנר, פלאפון).',
+hmo:'נבדקו ארבע הקופות.',
+bank:'בכל שורה: עמוד שינוי כתובת או טופס כשנמצא, ובשורות "יצירת קשר" רק עמוד שירות לקוחות כללי (לא עמוד ייעודי לשינוי כתובת). הבינלאומי: האתר לא נטען לנו, ולכן אין קישור. בביטוח דירה ורכב מעדכנים גם מול הסוכן.'
+};
+T.forEach(function(t){if(CO[t.id])t.links=[];});
+var SEL={},CURT=null;
+var TO0={iec:'חברת החשמל',wat:'תאגיד המים',gas:'חברת הגז',net:'ספק האינטרנט והטלוויזיה',hmo:'קופת החולים',bank:'הגוף (בנק, אשראי, ביטוח)',edu:'מחלקת החינוך, [שם הרשות]',mov:'חברת ההובלות'};
+function toLine(t){var s=SEL[t.id];return 'אל: '+(s||'['+TO0[t.id]+']')+'\n\n';}
+function coRows(t){
+ var L=CO[t.id];if(!L)return '';
+ var h='<h2 style="font-size:16px;margin-top:14px">החברות בתחום</h2><p class="note">בחרו חברה כדי שהשם שלה יופיע בהודעה ובקובץ ה-PDF, ופתחו את הקישורים הרשמיים שלה.</p>';
+ L.forEach(function(c,i){
+  if(c.g){h+='<div class="cog">'+esc(c.g)+'</div>';return;}
+  var has=c.l.some(function(x){return x[2]==='m'||x[2]==='f'||x[2]==='c';});
+  h+='<div class="co'+(SEL[t.id]===c.n?' sel':'')+'" data-ci="'+i+'"><div class="coh"><span class="con">'+esc(c.n)+'</span><button class="pk" data-pk="'+i+'">'+(SEL[t.id]===c.n?'נבחרה ✓':'בחירה להודעה')+'</button></div>';
+  c.l.forEach(function(x){h+='<a class="lk" target="_blank" rel="noopener noreferrer" href="'+x[1]+'">'+esc(x[0])+'</a>';});
+  if(!has)h+='<span class="nolk">אין קישור מאומת לעמוד מעבר דירה או שינוי כתובת</span>';
+  h+='</div>';
+ });
+ if(CONOTE[t.id])h+='<p class="note">'+esc(CONOTE[t.id])+'</p>';
+ return h;
+}
+function eduRows(t){
+ var s=SEL.edu,site=window.EDUSITE;
+ var h='<h2 style="font-size:16px;margin-top:14px">הרשות המקומית</h2><p class="note">הגן או בית הספר מטופלים מול מחלקת החינוך של הרשות. בחרו את הרשות כדי שהשם שלה יופיע בהודעה ובקובץ ה-PDF.</p>';
+ h+='<div class="co'+(s?' sel':'')+'"><div class="coh"><span class="con">'+(s?esc(s):'לא נבחרה רשות')+'</span><button class="pk" id="edupk">בחירת רשות מרשימה</button></div>';
+ if(s&&site)h+='<a class="lk" target="_blank" rel="noopener noreferrer" href="'+esc(site)+'">האתר הרשמי של הרשות</a>';
+ else if(s)h+='<span class="nolk">אין קישור מאומת לאתר הרשות</span>';
+ return h+'</div>';
+}
+function openEduPick(t){
+ open('<button class="back" id="bk">חזרה</button><h2>בחירת רשות מקומית</h2><div class="srch"><input id="sq" placeholder="חיפוש רשות מקומית" autocomplete="off"></div><div id="ml"></div>');
+ function draw(){var q=nrm(document.getElementById('sq').value),h='';M.forEach(function(m,i){if(!q||nrm(mname(m)).indexOf(q)>-1)h+='<button class="row" data-i="'+i+'">'+esc(mname(m))+'</button>';});document.getElementById('ml').innerHTML=h||'<p class="note">לא נמצאה רשות.</p>';}
+ draw();document.getElementById('sq').oninput=draw;
+ document.getElementById('bk').onclick=function(){openTile(t);};
+ document.getElementById('ml').onclick=function(e){var r=e.target.closest('.row');if(r){var m=M[+r.dataset.i];SEL.edu='מחלקת החינוך, '+mname(m);window.EDUSITE=m[2]||'';openTile(t);}};
+}
+function selUpd(t){var b=document.getElementById('selbox');if(!b)return;var s=SEL[t.id];b.textContent=s?('נבחר ליעד ההודעה: '+s):'לא נבחר נמען. בחרו מהרשימה למטה, או השאירו ריק ומלאו את שם הנמען בעצמכם בסוגריים.';var cc=document.querySelector('#edupk');if(cc)cc.onclick=function(){openEduPick(t);};}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function save(){localStorage.setItem(LS+'f',JSON.stringify(F));localStorage.setItem(LS+'d',JSON.stringify(D));}
 function render(){
@@ -232,17 +328,19 @@ function openHow(){open('<h2>איך זה עובד?</h2><p>1. ממלאים "פר�
 function openTile(t){
  var h=info(t);
  if(t.id==='arn')h+='<div class="pair"><div class="tile" id="arx" role="button" tabindex="0"><span class="name">יציאה</span><span class="note">עזיבת נכס</span></div><div class="tile" id="arn2" role="button" tabindex="0"><span class="name">כניסה</span><span class="note">כניסה לנכס</span></div></div>';
+ if(CO[t.id]||t.id==='edu')h+='<div class="badge b1" id="selbox"></div>';
  if(MS[t.id])h+='<div class="pair"><div class="tile" id="pxx" role="button" tabindex="0"><span class="name">'+XN.x[0]+'</span><span class="note">'+XN.x[1]+'</span></div><div class="tile" id="pnn" role="button" tabindex="0"><span class="name">'+XN.n[0]+'</span><span class="note">'+XN.n[1]+'</span></div></div>';
  if(t.msg&&!MS[t.id]){var m=t.msg();h+='<div class="msg" id="mt">'+esc(m.b)+'</div>';
   h+='<button class="btn" id="cp">העתקת ההודעה</button>';
   h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b)+'">פתיחה במייל (בוחרים נמען)</a>';
   h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(m.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';}
  if(t.msg&&!MS[t.id])h+='<button class="btn" id="mkp">הכנת PDF מוכן לשליחה</button>';
+ h+=(t.id==='edu'?eduRows(t):coRows(t));
  h+='<div id="docs">'+docsHtml(t.id)+'</div>';
  (t.links||[]).forEach(function(l){h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+l[1]+'">'+esc(l[0])+'</a>';});
- if(LKN[t.id])h+='<p class="note">'+esc(LKN[t.id])+'</p>';
  h+='<button class="btn alt" id="dn">'+(D[t.id]?'ביטול סימון "טופל"':'סימון כטופל')+'</button>';
  open(h);
+ CURT=t;selUpd(t);
  if(MS[t.id]){document.getElementById('pxx').onclick=function(){openSub(t,'x');};document.getElementById('pnn').onclick=function(){openSub(t,'n');};}
  var mk=document.getElementById('mkp');if(mk)mk.onclick=function(){var mm=t.msg();makeDoc(t.id,mm.s,mm.b,'',mk);};
  if(t.id==='arn'){document.getElementById('arx').onclick=function(){openMuniList('x');};document.getElementById('arn2').onclick=function(){openMuniList('n');};}
@@ -291,7 +389,7 @@ function openMuni(kind,i){
  if(m[3])h+='<div class="badge b1">'+(m[4]?'נמצא עמוד באתר הרשות על שינוי מחזיק בנכס.':'נמצא עמוד ארנונה באתר הרשות.')+' הקישור נטען ומזכיר ארנונה ('+MV+'). לא נבדק שהטופס עצמו מתאים לבקשה שלכם.</div>';
  else if(m[2])h+='<div class="badge b2">האתר הרשמי של הרשות אומת, אבל לא אומת עמוד ארנונה ספציפי. לכן מוצג חיפוש כללי. '+MV+'.</div>';
  else h+='<div class="badge b2">לא אומת אתר רשמי לרשות הזאת, ולכן אין קישור ישיר. מוצג חיפוש כללי בלבד.</div>';
- h+='<p class="note">אפשר לערוך את הנוסח כאן לפני יצירת ה-PDF.</p><textarea class="msg" id="mt" rows="13">'+esc(ms.b)+'</textarea><button class="btn" id="mkp">הכנת PDF מוכן לשליחה (נשמר בכרטיס הארנונה)</button><div id="docs">'+docsHtml('arn')+'</div><button class="btn alt" id="cp">העתקת הטקסט</button>';
+ h+='<p class="note">אפשר לערוך את הנוסח כאן לפני יצירת ה-PDF.</p><textarea class="msg" id="mt" rows="13">'+esc('אל: מחלקת הארנונה, '+nm+'\n\n'+ms.b)+'</textarea><button class="btn" id="mkp">הכנת PDF מוכן לשליחה (נשמר בכרטיס הארנונה)</button><div id="docs">'+docsHtml('arn')+'</div><button class="btn alt" id="cp">העתקת הטקסט</button>';
  h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(ms.b)+'">פתיחה במייל (בוחרים נמען)</a>';
  h+='<a class="btn alt" id="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(ms.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';
  if(m[3])h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+esc(m[3])+'">'+(m[4]?'עמוד שינוי מחזיק באתר הרשות':'עמוד ארנונה באתר הרשות')+'</a>';
@@ -302,8 +400,8 @@ function openMuni(kind,i){
  open(h);
  document.getElementById('bk').onclick=function(){openMuniList(kind);};
  var cp=document.getElementById('cp');
- var mt=document.getElementById('mt');function upd(){document.getElementById('ml').href='mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(mt.value);document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(mt.value);}mt.oninput=upd;
- document.getElementById('mkp').onclick=function(){makeDoc('arn',ms.s,mt.value,nm,this);};
+ var mt=document.getElementById('mt');function upd(){document.getElementById('ml').href='mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(mt.value);document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(mt.value);}mt.oninput=upd;upd();
+ document.getElementById('mkp').onclick=function(){makeDoc('arn',ms.s+' - '+nm,mt.value,'',this);};
  cp.onclick=function(){var tx=mt.value;function sel(){mt.select();cp.textContent='סומן, העתיקו ידנית';}if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},sel);}else sel();};
 }
 var BOXES=[['קרטונצ\'יק','https://kartoni.co.il/shop'],['קרטונים בצ\'יק','https://cartons.co.il/product-category/%D7%A7%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D-%D7%9C%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/'],['GET PACKING','https://getpacking.co.il/'],['Shop Get Moving','https://shop.getmoving.co.il/'],['הכל למוביל','https://www.hakol-lamovil.co.il/'],['נייר וקרטון הדרום','https://www.kartonhadarom.com/product-category/arizot/arizot-sub8/'],['הקרטון שלי','https://my-carton.co.il/'],['פלא אריזות','https://www.vla.co.il/%D7%A7%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D-%D7%9C%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/'],['בית למוביל','https://www.baitlemovil.com/']];
@@ -382,7 +480,8 @@ function docAct(b){
  }else dl();
 }
 function bindDocs(){[].forEach.call(document.querySelectorAll('#docs [data-act]'),function(b){b.onclick=function(ev){ev.stopPropagation();docAct(b);};});}
-sheet.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(b&&!b.onclick)docAct(b);});
+sheet.addEventListener('click',function(e){var pk=e.target.closest('[data-pk]');if(pk&&CURT&&CO[CURT.id]){var c=CO[CURT.id][+pk.dataset.pk];SEL[CURT.id]=(SEL[CURT.id]===c.n)?'':c.n;[].forEach.call(document.querySelectorAll('#sheet .co'),function(el){var i=el.dataset.ci,cc=CO[CURT.id][+i];var on=SEL[CURT.id]===cc.n;el.className='co'+(on?' sel':'');el.querySelector('.pk').textContent=on?'נבחרה ✓':'בחירה להודעה';});selUpd(CURT);return;}
+var b=e.target.closest('[data-act]');if(b&&!b.onclick)docAct(b);});
 dbAll().then(function(r){DOCS=r;render();},function(){});
 render();
 </script></body></html>
