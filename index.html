@@ -55,6 +55,11 @@ input{width:100%;font-size:16px;padding:10px;border:1px solid #cfc8c5;border-rad
 .badge{font-size:12.5px;border-radius:10px;padding:6px 9px;margin:8px 0;line-height:18px}
 .b1{background:#eef8f2;border:1px solid #cfe5d8}.b2{background:#fff6e5;border:1px solid #f0dcae}
 .back{border:0;background:#f0eceb;border-radius:12px;padding:7px 12px;font-family:inherit;font-size:14px;margin-bottom:6px}
+.pdfb{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;background:#2d7455;color:#fff;border-radius:999px;font-size:10.5px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.doc{border:1px solid #cfe5d8;background:#f6fbf8;border-radius:12px;padding:8px 10px;margin:8px 0}
+.doc b{font-size:14px}.doc small{color:var(--ink2);font-size:12px;margin-right:6px}
+.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}.three .btn{margin:6px 0 0;padding:9px 4px;font-size:14px}
+textarea.msg{width:100%;font-family:inherit;resize:vertical;direction:rtl}
 </style></head><body>
 <div class="app">
 <h1>עוברים דירה - מי מעדכנים?</h1>
@@ -147,7 +152,7 @@ function save(){localStorage.setItem(LS+'f',JSON.stringify(F));localStorage.setI
 function render(){
  var h='';
  T.forEach(function(t){
-  h+='<div class="tile '+(t.req?'req':'opt')+(D[t.id]?' isdone':'')+'" data-id="'+t.id+'" role="button" tabindex="0"><span class="name">'+esc(t.n)+'</span><span class="pill">'+(t.req?'נדרש':'רק אם רלוונטי')+'</span><button class="done" data-done="'+t.id+'" aria-label="סימון כטופל">'+(D[t.id]?'✓':'')+'</button><button class="q" data-q="'+t.id+'" aria-label="הסבר">?</button></div>';
+  h+='<div class="tile '+(t.req?'req':'opt')+(D[t.id]?' isdone':'')+'" data-id="'+t.id+'" role="button" tabindex="0"><span class="name">'+esc(t.n)+'</span><span class="pill">'+(t.req?'נדרש':'רק אם רלוונטי')+'</span>'+(dc(t.id)?'<span class="pdfb">PDF ×'+dc(t.id)+'</span>':'')+'<button class="done" data-done="'+t.id+'" aria-label="סימון כטופל">'+(D[t.id]?'✓':'')+'</button><button class="q" data-q="'+t.id+'" aria-label="הסבר">?</button></div>';
  });
  h+='<div class="tile how" data-id="how" role="button" tabindex="0"><span class="name">איך זה עובד?</span><button class="q" data-q="how">?</button></div>';
  document.getElementById('grid').innerHTML=h;
@@ -167,9 +172,12 @@ function openTile(t){
   h+='<button class="btn" id="cp">העתקת ההודעה</button>';
   h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b)+'">פתיחה במייל (בוחרים נמען)</a>';
   h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(m.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';}
+ if(t.msg)h+='<button class="btn" id="mkp">הכנת PDF מוכן לשליחה</button>';
+ h+='<div id="docs">'+docsHtml(t.id)+'</div>';
  (t.links||[]).forEach(function(l){h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+l[1]+'">'+esc(l[0])+'</a>';});
  h+='<button class="btn alt" id="dn">'+(D[t.id]?'ביטול סימון "טופל"':'סימון כטופל')+'</button>';
  open(h);
+ var mk=document.getElementById('mkp');if(mk)mk.onclick=function(){var mm=t.msg();makeDoc(t.id,mm.s,mm.b,'',mk);};
  if(t.id==='arn'){document.getElementById('arx').onclick=function(){openMuniList('x');};document.getElementById('arn2').onclick=function(){openMuniList('n');};}
  var cp=document.getElementById('cp');
  if(cp)cp.onclick=function(){var tx=document.getElementById('mt').textContent;if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},function(){sel();});}else sel();function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mt'));var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='סומן, העתיקו ידנית';}};
@@ -216,9 +224,9 @@ function openMuni(kind,i){
  if(m[3])h+='<div class="badge b1">'+(m[4]?'נמצא עמוד באתר הרשות על שינוי מחזיק בנכס.':'נמצא עמוד ארנונה באתר הרשות.')+' הקישור נטען ומזכיר ארנונה ('+MV+'). לא נבדק שהטופס עצמו מתאים לבקשה שלכם.</div>';
  else if(m[2])h+='<div class="badge b2">האתר הרשמי של הרשות אומת, אבל לא אומת עמוד ארנונה ספציפי. לכן מוצג חיפוש כללי. '+MV+'.</div>';
  else h+='<div class="badge b2">לא אומת אתר רשמי לרשות הזאת, ולכן אין קישור ישיר. מוצג חיפוש כללי בלבד.</div>';
- h+='<div class="msg" id="mt">'+esc(ms.b)+'</div><button class="btn" id="cp">העתקת ההודעה</button>';
- h+='<a class="btn alt" href="mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(ms.b)+'">פתיחה במייל (בוחרים נמען)</a>';
- h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(ms.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';
+ h+='<p class="note">אפשר לערוך את הנוסח כאן לפני יצירת ה-PDF.</p><textarea class="msg" id="mt" rows="13">'+esc(ms.b)+'</textarea><button class="btn" id="mkp">הכנת PDF מוכן לשליחה (נשמר בכרטיס הארנונה)</button><div id="docs">'+docsHtml('arn')+'</div><button class="btn alt" id="cp">העתקת הטקסט</button>';
+ h+='<a class="btn alt" id="ml" href="mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(ms.b)+'">פתיחה במייל (בוחרים נמען)</a>';
+ h+='<a class="btn alt" id="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(ms.b)+'">שליחה בווטסאפ (בוחרים איש קשר)</a>';
  if(m[3])h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+esc(m[3])+'">'+(m[4]?'עמוד שינוי מחזיק באתר הרשות':'עמוד ארנונה באתר הרשות')+'</a>';
  if(m[2])h+='<a class="btn alt" target="_blank" rel="noopener noreferrer" href="'+esc(m[2])+'">האתר הרשמי של הרשות</a>';
  var sq=(m[1]?'מועצה אזורית ':'')+m[0]+' ארנונה '+(kind==='x'?'הודעה על עזיבת נכס':'הודעה על כניסה לנכס');
@@ -227,7 +235,9 @@ function openMuni(kind,i){
  open(h);
  document.getElementById('bk').onclick=function(){openMuniList(kind);};
  var cp=document.getElementById('cp');
- cp.onclick=function(){var tx=document.getElementById('mt').textContent;function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mt'));var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='סומן, העתיקו ידנית';}if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},sel);}else sel();};
+ var mt=document.getElementById('mt');function upd(){document.getElementById('ml').href='mailto:?subject='+encodeURIComponent(ms.s)+'&body='+encodeURIComponent(mt.value);document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(mt.value);}mt.oninput=upd;
+ document.getElementById('mkp').onclick=function(){makeDoc('arn',ms.s,mt.value,nm,this);};
+ cp.onclick=function(){var tx=mt.value;function sel(){mt.select();cp.textContent='סומן, העתיקו ידנית';}if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){cp.textContent='הועתק ✓';},sel);}else sel();};
 }
 var BOXES=[['קרטונצ\'יק','https://kartoni.co.il/shop'],['קרטונים בצ\'יק','https://cartons.co.il/product-category/%D7%A7%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D-%D7%9C%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/'],['GET PACKING','https://getpacking.co.il/'],['Shop Get Moving','https://shop.getmoving.co.il/'],['הכל למוביל','https://www.hakol-lamovil.co.il/'],['נייר וקרטון הדרום','https://www.kartonhadarom.com/product-category/arizot/arizot-sub8/'],['הקרטון שלי','https://my-carton.co.il/'],['פלא אריזות','https://www.vla.co.il/%D7%A7%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D-%D7%9C%D7%9E%D7%A2%D7%91%D7%A8-%D7%93%D7%99%D7%A8%D7%94/'],['בית למוביל','https://www.baitlemovil.com/']];
 function openBoxes(){
@@ -237,5 +247,74 @@ function openBoxes(){
  open(h);
 }
 document.getElementById('boxbtn').onclick=openBoxes;
+
+var DOCS=[];
+function dc(id){return DOCS.filter(function(d){return d.tile===id;}).length;}
+function dbp(){return new Promise(function(res,rej){var r=indexedDB.open('mvdocs',1);r.onupgradeneeded=function(){r.result.createObjectStore('d',{keyPath:'id'});};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function dbAll(){return dbp().then(function(db){return new Promise(function(res){var q=db.transaction('d').objectStore('d').getAll();q.onsuccess=function(){res(q.result);};q.onerror=function(){res([]);};});});}
+function dbPut(d){return dbp().then(function(db){return new Promise(function(res,rej){var t=db.transaction('d','readwrite');t.objectStore('d').put(d);t.oncomplete=res;t.onerror=function(){rej(t.error);};});});}
+function dbDel(id){return dbp().then(function(db){return new Promise(function(res){var t=db.transaction('d','readwrite');t.objectStore('d').delete(id);t.oncomplete=res;t.onerror=res;});});}
+function docsHtml(tile){
+ var L=DOCS.filter(function(d){return d.tile===tile;}).sort(function(a,b){return b.ts-a.ts;});
+ if(!L.length)return '';
+ var h='<h2 style="font-size:16px;margin-top:14px">מוכן לשליחה (PDF)</h2>';
+ L.forEach(function(d){h+='<div class="doc"><b>'+esc(d.title)+'</b><small>'+new Date(d.ts).toLocaleDateString('he-IL')+'</small><div class="three"><button class="btn" data-act="share" data-did="'+d.id+'">שיתוף ושליחה</button><button class="btn alt" data-act="dl" data-did="'+d.id+'">הורדה</button><button class="btn alt" data-act="del" data-did="'+d.id+'">מחיקה</button></div></div>';});
+ return h+'<p class="note">לשליחה במייל או בווטסאפ עם הקובץ: לוחצים "שיתוף ושליחה" ובוחרים את האפליקציה. האפליקציה לא שולחת כלום בעצמה. הקבצים נשמרים רק בדפדפן במכשיר הזה.</p>';
+}
+function wrapLines(ctx,text,maxW){var out=[];text.split('\n').forEach(function(p){if(!p.trim()){out.push('');return;}var ws=p.split(' '),line='';ws.forEach(function(w){var t=line?line+' '+w:w;if(line&&ctx.measureText(t).width>maxW){out.push(line);line=w;}else line=t;});out.push(line);});return out;}
+function mkPdf(title,to,body){
+ var W=1240,H=1754,M=110,pages=[],lines,y,cv,ctx,LH=54;
+ function newPage(){cv=document.createElement('canvas');cv.width=W;cv.height=H;ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#222';ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='alphabetic';y=170;pages.push(cv);}
+ newPage();
+ ctx.font='bold 46px -apple-system,Arial,Helvetica,sans-serif';ctx.fillText(title,W-M,y);y+=34;
+ ctx.strokeStyle='#3f8f6f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=70;
+ ctx.font='34px -apple-system,Arial,Helvetica,sans-serif';
+ if(to){ctx.fillText('אל: '+to,W-M,y);y+=LH+20;}
+ lines=wrapLines(ctx,body,W-2*M);
+ lines.forEach(function(l){if(y>H-190){newPage();ctx.font='34px -apple-system,Arial,Helvetica,sans-serif';}ctx.font='34px -apple-system,Arial,Helvetica,sans-serif';ctx.fillText(l,W-M,y);y+=LH;});
+ pages.forEach(function(c){var x=c.getContext('2d');x.fillStyle='#777';x.direction='rtl';x.textAlign='right';x.font='24px -apple-system,Arial,Helvetica,sans-serif';x.fillText('הוכן באפליקציית "עוברים דירה" ב-'+new Date().toLocaleDateString('he-IL')+'. לא נשלח אוטומטית.',W-M,H-80);});
+ var jp=pages.map(function(c){var u=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]),a=new Uint8Array(u.length);for(var i=0;i<u.length;i++)a[i]=u.charCodeAt(i);return a;});
+ return pdfFromJpegs(jp,W,H);
+}
+function pdfFromJpegs(jp,w,h){
+ var enc=new TextEncoder(),parts=[],offs=[],len=0,n=jp.length;
+ function add(u){parts.push(u);len+=u.length;}function s(t){add(enc.encode(t));}
+ function ob(i,fn){offs[i]=len;s(i+' 0 obj\n');fn();s('endobj\n');}
+ s('%PDF-1.4\n');
+ ob(1,function(){s('<< /Type /Catalog /Pages 2 0 R >>\n');});
+ var kids='';for(var i=0;i<n;i++)kids+=(3+3*i)+' 0 R ';
+ ob(2,function(){s('<< /Type /Pages /Kids ['+kids+'] /Count '+n+' >>\n');});
+ for(var i=0;i<n;i++){(function(i){
+  ob(3+3*i,function(){s('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+(5+3*i)+' 0 R >> >> /Contents '+(4+3*i)+' 0 R >>\n');});
+  var c='q 595 0 0 842 0 0 cm /Im0 Do Q';
+  ob(4+3*i,function(){s('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream\n');});
+  ob(5+3*i,function(){s('<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jp[i].length+' >>\nstream\n');add(jp[i]);s('\nendstream\n');});
+ })(i);}
+ var total=3+3*n,x=len;s('xref\n0 '+total+'\n0000000000 65535 f \n');
+ for(var i=1;i<total;i++)s(('0000000000'+offs[i]).slice(-10)+' 00000 n \n');
+ s('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+function makeDoc(tile,subject,body,to,btn){
+ var old=btn.textContent;btn.textContent='מכין...';
+ var blob;try{blob=mkPdf(subject,to,body);}catch(e){btn.textContent='יצירת ה-PDF נכשלה בדפדפן הזה';return;}
+ var d={id:'d'+Date.now(),tile:tile,title:subject+(to?' - '+to:''),ts:Date.now(),blob:blob};
+ DOCS.push(d);render();
+ var done=function(ok){btn.textContent=ok?'נוצר ונשמר ✓ (אפשר ליצור עוד)':'נוצר, אבל לא נשמר במכשיר (הורידו אותו עכשיו)';var el=document.getElementById('docs');if(el)el.innerHTML=docsHtml(tile);};
+ dbPut(d).then(function(){done(true);},function(){done(false);});
+}
+sheet.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ var id=b.dataset.did,d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
+ var fn='moving-'+d.tile+'-'+d.id.slice(1)+'.pdf';
+ if(b.dataset.act==='del'){DOCS=DOCS.filter(function(x){return x.id!==id;});dbDel(id);render();var el=document.getElementById('docs');if(el)el.innerHTML=docsHtml(d.tile);return;}
+ var file=new File([d.blob],fn,{type:'application/pdf'});
+ function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(d.blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
+ if(b.dataset.act==='share'){
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:d.title}).catch(function(){});}
+  else{dl();b.textContent='הורד. צרפו ידנית';}
+ }else dl();
+});
+dbAll().then(function(r){DOCS=r;render();},function(){});
 render();
 </script></body></html>
